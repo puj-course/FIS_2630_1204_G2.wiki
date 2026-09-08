@@ -8,7 +8,7 @@
 |---|---|
 | Interfaz | JavaFX 21 (FXML + CSS) |
 | Lógica | Java 21 |
-| Persistencia | JDBC directo sobre PostgreSQL |
+| Persistencia | JDBC sobre PostgreSQL |
 | Base de datos | PostgreSQL 16 |
 | Construcción | Maven |
 | Pruebas | JUnit 5 |
@@ -38,15 +38,17 @@ FIS_2630_1204_G2/
 
 ## 🧩 Cómo está organizada la aplicación
 
-Tres capas, sin framework de por medio:
+Tres capas, sin framework de por medio.
 
-**Vista** — Archivos FXML con su controlador. Cada módulo abre en su propia ventana desde el menú principal.
+**Vista** — Archivos FXML con su controlador. Cada módulo se abre en su propia ventana desde el menú principal.
 
-**Acceso a datos** — Clases DAO que hablan con PostgreSQL por JDBC. Toda consulta usa parámetros, nunca concatenación.
+**Acceso a datos** — Clases DAO que hablan con PostgreSQL por JDBC. Toda consulta usa parámetros, nunca concatenación de texto.
 
-**Base de datos** — Además de guardar, hace cumplir reglas de negocio con restricciones e índices. Por ejemplo, un pago no puede registrar un total que no cuadre con la fórmula, y un pedido no puede cobrarse dos veces.
+**Base de datos** — Además de guardar, hace cumplir reglas de negocio con restricciones e índices. Un pago no puede registrar un total que no cuadre con la fórmula, y un pedido no puede cobrarse dos veces.
 
-La lógica de disponibilidad de platos (HU-28) vive en **funciones almacenadas** de PostgreSQL, versionadas en `db/functions/`. El Java solo las invoca.
+La lógica de disponibilidad de platos vive en **funciones almacenadas** de PostgreSQL, versionadas en `db/functions/`. La aplicación solo las invoca.
+
+Las consultas pesadas corren en un hilo aparte para que la ventana no se congele, y la conexión tiene tiempos límite para no quedarse esperando indefinidamente si la base no responde.
 
 ---
 
@@ -59,18 +61,3 @@ La conexión se lee de variables de entorno:
 | `GASTROFLOW_DB_URL` | `jdbc:postgresql://localhost:5432/gastroflow` |
 | `GASTROFLOW_DB_USER` | `postgres` |
 | `GASTROFLOW_DB_PASSWORD` | `postgres` |
-
----
-
-## 🔀 Decisiones pendientes
-
-Estas quedaron abiertas y hay que resolverlas en reunión de equipo antes de integrar a `develop`:
-
-| Decisión | Situación |
-|---|---|
-| **Stack único** | Hay implementaciones en JavaFX + JDBC y en Spring Boot + JPA, con tres versiones de Java (17, 21, 25). Hay que escoger una |
-| **Líneas del pedido** | Una rama las guarda en `pedidos.productos` (JSONB) y otra en una tabla `detalle_pedido`. Solo puede quedar una |
-| **Convención de nombres** | Conviven `producto_id` con `id_usuario`, y `fecha_creacion` con `created_at` |
-| **Dónde vive la lógica** | En funciones de PostgreSQL o en clases de servicio en Java |
-
-Al resolverlas, anotar aquí qué se decidió y por qué.
