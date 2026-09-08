@@ -1,6 +1,17 @@
 # 📋 Historias de usuario
 
-Lo que el sistema permite hacer, según quién lo use.
+GastroFlow es un sistema de uso **interno**: lo opera el personal del restaurante. El cliente nunca interactúa con él, así que no existe un rol de cliente.
+
+---
+
+## 👤 Roles
+
+| Rol | Alcance |
+|---|---|
+| **Administrador del restaurante** | Inventario, productos, ingredientes, recetas y configuración |
+| **Mesero** | Mesas y pedidos |
+| **Personal de cocina** | Comandas y preparación |
+| **Cajero** | Precuentas, descuentos, pagos y cierre |
 
 ---
 
@@ -25,22 +36,38 @@ Ve el menú organizado por categorías, con el nombre, el precio y la disponibil
 **Toma de pedidos**
 Selecciona productos y los agrega al pedido. Los platos agotados no se pueden seleccionar, y antes de confirmar el sistema verifica que haya inventario para todo el pedido.
 
+**Gestión de mesas**
+Asocia cada pedido con su mesa y hace seguimiento del estado de la orden.
+
+---
+
+## 👨‍🍳 Personal de cocina
+
+**Recepción de comandas**
+Recibe los pedidos confirmados por el mesero y ve qué debe prepararse.
+
+**Seguimiento de la preparación**
+Marca el avance de cada plato y avisa cuando está listo para llevarlo a la mesa.
+
 ---
 
 ## 💳 Cajero
 
-**Cobro de cuentas**
-Consulta la cuenta de un pedido y ve su detalle antes de cobrar.
+**Precuenta**
+Consulta la cuenta de un pedido y revisa su detalle antes de cobrar.
 
 **Propinas y descuentos**
-Registra la propina voluntaria del cliente y aplica descuentos autorizados, siempre con el motivo correspondiente. El total se recalcula automáticamente y queda registrado al cerrar el pago.
+Registra la propina voluntaria del cliente y aplica descuentos autorizados, siempre con el motivo correspondiente. El total se recalcula automáticamente.
+
+**Cierre del pago**
+Registra el valor final cobrado y cierra la cuenta del pedido.
 
 ---
 
 ## 🔜 Próximas historias
 
 - Autenticación de usuarios
-- Envío de comandas a cocina
+- Envío y recepción de comandas en cocina
 - Notificación de platos listos
 - Edición y cancelación de pedidos en curso
 - Reportes de ventas e inventario
