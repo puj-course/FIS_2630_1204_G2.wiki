@@ -6,12 +6,12 @@
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz | JavaFX 21 (FXML + CSS) |
-| Lógica | Java 21 |
+| Interfaz | JavaFX (FXML + CSS) |
+| Lógica | Java |
 | Persistencia | JDBC sobre PostgreSQL |
-| Base de datos | PostgreSQL 16 |
+| Base de datos | PostgreSQL |
 | Construcción | Maven |
-| Pruebas | JUnit 5 |
+| Pruebas | JUnit |
 
 ---
 
@@ -19,19 +19,40 @@
 
 ```text
 FIS_2630_1204_G2/
-├── GastroFlow/          Aplicación de escritorio
-│   └── src/main/java/com/gastroflow/
-│       ├── Main.java        Menú principal
-│       ├── controller/      Controladores de las vistas
-│       ├── dao/             Acceso a datos
-│       ├── model/           Modelos de dominio
-│       ├── database/        Conexión a PostgreSQL
-│       └── util/            Utilidades
+├── app/
+│   ├── index.js              Punto de entrada principal de la aplicación
+│   ├── package.json          Dependencias, scripts y configuración
+│   ├── routes/               Rutas o endpoints principales
+│   ├── controllers/          Lógica que procesa las solicitudes
+│   └── services/             Lógica de negocio y servicios reutilizables
 │
-└── db/
-    ├── ddl/             Una tabla por archivo
-    ├── functions/       Funciones almacenadas
-    └── migrations/      Cambios sobre bases ya creadas
+├── conf/
+│   ├── config.json           Parámetros generales de configuración
+│   └── database.js           Configuración de la conexión con la base de datos
+│
+├── docs/
+│   ├── architecture.md       Arquitectura general del sistema
+│   ├── api.md                Endpoints, parámetros y respuestas
+│   ├── installation.md       Cómo instalar y configurar el proyecto
+│   └── user_guide.md         Guía básica de uso
+│
+├── scripts/
+│   ├── setup.sh              Instalación y configuración inicial
+│   ├── start.sh              Inicio de la aplicación
+│   ├── test.sh               Ejecución de las pruebas
+│   └── deploy.sh             Tareas de despliegue
+│
+├── src/
+│   ├── models/               Estructuras y modelos de datos
+│   ├── utils/                Funciones auxiliares reutilizables
+│   ├── middleware/           Funciones previas o posteriores a una solicitud
+│   └── tests/                Pruebas unitarias y de integración
+│
+├── temp/                     Archivos temporales generados en ejecución
+│
+├── BOILERPLATE_template.md   Explicación de la estructura base
+├── LICENSE                   Licencia del proyecto
+└── README.md                 Descripción, instalación y uso
 ```
 
 ---
@@ -46,18 +67,4 @@ Tres capas, sin framework de por medio.
 
 **Base de datos** — Además de guardar, hace cumplir reglas de negocio con restricciones e índices. Un pago no puede registrar un total que no cuadre con la fórmula, y un pedido no puede cobrarse dos veces.
 
-La lógica de disponibilidad de platos vive en **funciones almacenadas** de PostgreSQL, versionadas en `db/functions/`. La aplicación solo las invoca.
-
 Las consultas pesadas corren en un hilo aparte para que la ventana no se congele, y la conexión tiene tiempos límite para no quedarse esperando indefinidamente si la base no responde.
-
----
-
-## ⚙️ Configuración
-
-La conexión se lee de variables de entorno:
-
-| Variable | Valor por defecto |
-|---|---|
-| `GASTROFLOW_DB_URL` | `jdbc:postgresql://localhost:5432/gastroflow` |
-| `GASTROFLOW_DB_USER` | `postgres` |
-| `GASTROFLOW_DB_PASSWORD` | `postgres` |
