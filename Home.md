@@ -24,8 +24,6 @@ Proyecto del curso Fundamentos de Ingeniería de Software (FIS 2630), Pontificia
 | [Guía de uso](Guia-de-uso) | Qué puede hacer cada rol |
 | [Equipo y proceso](Equipo-y-proceso) | Quién hace qué y cómo trabajamos |
 | [Historias de usuario](Historias-de-usuario) | Formato y backlog |
-| [Historial de sprints](Historial-de-sprints) | Qué se entregó en cada uno |
-| [Problemas frecuentes](Problemas-frecuentes) | Qué hacer cuando algo falla |
 
 Para instalar y ejecutar el proyecto, el [README del repositorio](../blob/develop/README.md) tiene las instrucciones.
 
