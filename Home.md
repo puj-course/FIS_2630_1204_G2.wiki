@@ -1,34 +1,41 @@
-# 🍽️ GastroFlow — Wiki del Proyecto
+# GastroFlow
 
-Bienvenido a la Wiki de **GastroFlow**, un sistema para la gestión integral de restaurantes.
+Sistema de gestión para restaurantes. Centraliza el inventario, la administración del menú, la toma de pedidos y el cobro de cuentas, con el objetivo de reducir errores y dar visibilidad sobre la operación.
 
-GastroFlow busca centralizar en una sola plataforma los procesos que normalmente se manejan por separado o a mano: el control del inventario, la administración del menú, la toma de pedidos y el cobro en caja. La idea es reducir errores, mantener la información actualizada y dar visibilidad sobre la operación del restaurante.
+Proyecto del curso Fundamentos de Ingeniería de Software (FIS 2630), Pontificia Universidad Javeriana.
 
-Proyecto de la asignatura **Fundamentos de Ingeniería de Software** de la Pontificia Universidad Javeriana.
+## Estado actual
 
----
-
-## 🧭 Navegación
-
-| Página | Qué encontrarás |
+| | |
 |---|---|
-| [🏗️ Arquitectura](Arquitectura) | Tecnologías y cómo está organizado el sistema |
-| [🗄️ Base de datos](Base-de-datos) | Qué información se guarda y cómo se organiza |
-| [📋 Historias de usuario](Historias-de-usuario) | Qué puede hacer el sistema, según quién lo use |
-| [👥 Equipo y proceso](Equipo-y-proceso) | Roles del equipo y forma de trabajo |
+| Módulos funcionales | 6 — mesas, menú y pedidos, cocina, pagos, inventario y acceso |
+| Tablas en la base de datos | 25 |
+| Paquetes de código | 11, con 91 archivos Java |
+| Pruebas automatizadas | 19 |
 
-La instalación y el uso están documentados en el [README del repositorio](../blob/main/README.md).
+## Navegación
 
----
-
-## 👥 Equipo
-
-| Integrante | Rol |
+| Página | Qué contiene |
 |---|---|
-| Mariana Niño | Scrum Master / Sprint Planner |
-| Gabriel Quiroga | Product Owner |
-| Samuel Zeudec | Configuration Manager |
-| Julian Parra | QA Lead |
-| Nassin Suz | DevOps Engineer |
+| [Arquitectura](Arquitectura) | Tecnologías, capas y organización del código |
+| [Base de datos](Base-de-datos) | Modelo de datos y decisiones de modelado |
+| [Decisiones técnicas](Decisiones-tecnicas) | Por qué el proyecto está hecho así |
+| [Glosario](Glosario) | Qué significa cada término del dominio |
+| [Guía de uso](Guia-de-uso) | Qué puede hacer cada rol |
+| [Equipo y proceso](Equipo-y-proceso) | Quién hace qué y cómo trabajamos |
+| [Historias de usuario](Historias-de-usuario) | Formato y backlog |
+| [Historial de sprints](Historial-de-sprints) | Qué se entregó en cada uno |
+| [Problemas frecuentes](Problemas-frecuentes) | Qué hacer cuando algo falla |
 
-**Docente:** Luis Gabriel Moreno Sandoval, PhD
+Para instalar y ejecutar el proyecto, el [README del repositorio](../blob/develop/README.md) tiene las instrucciones.
+
+## Dónde está cada cosa
+
+La documentación que cambia junto con el código vive en el repositorio, no en este wiki, para que se revise en el mismo pull request que el cambio:
+
+- `docs/architecture.md` y `docs/Diagramas.md` — arquitectura y diagramas
+- `db/ddl/README.md` — esquema de base de datos y orden de instalación
+- `docs/pruebas/` — casos de prueba y resultados
+- `CONTRIBUTING.md` — reglas de colaboración
+
+Este wiki contiene lo que no depende del código: decisiones, glosario, proceso e historial.
