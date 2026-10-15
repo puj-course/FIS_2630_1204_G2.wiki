@@ -37,7 +37,6 @@ El acceso al sistema es común a los cuatro roles: cada usuario inicia sesión y
 |---|---|
 | [Arquitectura](Arquitectura) | Tecnologías, capas y organización del código |
 | [Base de datos](Base-de-datos) | Modelo de datos y decisiones de modelado |
-| [Decisiones técnicas](Decisiones-tecnicas) | Por qué el proyecto está hecho así |
 | [Glosario](Glosario) | Qué significa cada término del dominio |
 | [Guía de uso](Guia-de-uso) | Qué puede hacer cada rol |
 | [Equipo y proceso](Equipo-y-proceso) | Quién hace qué y cómo trabajamos |
