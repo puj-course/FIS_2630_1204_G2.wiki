@@ -27,14 +27,6 @@ Nombres en minúscula y sin tildes.
 
 Antes de empezar una historia y antes de abrir el pull request, hay que actualizarse con `develop`. Si la rama personal no tiene commits propios sin subir, se reinicia desde `develop` en lugar de hacer un merge: un merge de una rama vieja arrastra archivos antiguos encima de lo que otros ya corrigieron.
 
-## Commits
-
-```
-HU-NN: que cambia, en presente y en una linea
-
-Por que cambia, si no es evidente. Que se probo y como.
-```
-
 Antes de hacer commit, verificar que el correo configurado sea el de la cuenta de GitHub. Si no, el commit no aparece como contribución de nadie.
 
 ## Pull requests
