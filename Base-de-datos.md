@@ -4,16 +4,6 @@ El esquema está compuesto por 25 tablas en PostgreSQL 16. La definición de cad
 
 Esta página explica cómo está modelado y por qué.
 
-## Instalación
-
-No se crea a mano. El script hace todo en el orden correcto:
-
-```bash
-./scripts/setup.sh --recrear --con-datos-prueba
-```
-
-Corre los 25 archivos de definición respetando las llaves foráneas, las funciones almacenadas y las migraciones, y verifica al final que el esquema quedó completo. Se detiene ante el primer error.
-
 ## Cómo está organizado
 
 **Catálogos.** Tablas pequeñas de valores fijos: `roles`, `tipos_documento`, `zonas`, `estados_mesa`, `unidades_medida`, `categorias`. Casi todo lo demás depende de ellas, por eso se crean primero.
@@ -40,12 +30,3 @@ Corre los 25 archivos de definición respetando las llaves foráneas, las funcio
 - Auditoría: `fecha_creacion` y `fecha_actualizacion` en las tablas maestras
 
 Hay dos convenciones conviviendo en el esquema, heredadas de módulos distintos: algunas tablas nombran su llave `id_mesa` y otras `producto_id`; algunas usan `uq_` y otras `uk_`. Está registrado como pendiente.
-
-## Pendientes conocidos
-
-El README de `db/ddl` mantiene la lista al día. Los principales:
-
-- Las líneas de un pedido se guardan en una columna JSONB, cuando existe la tabla `detalle_pedido` para eso.
-- La receta de un plato está en dos lugares a la vez: `productos.ingredientes` y `plato_insumo`.
-- `ingredientes` guarda un solo lote por insumo, cuando en la práctica conviven varios.
-- `pedidos` tiene 23 columnas y mezcla el pedido con su ciclo de vida.
