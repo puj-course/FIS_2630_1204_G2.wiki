@@ -7,11 +7,8 @@ Proyecto del curso Fundamentos de Ingeniería de Software (FIS 2630), Pontificia
 ## Estado actual
 
 | | |
-|---|---|
 | Módulos funcionales | 6 — mesas, menú y pedidos, cocina, pagos, inventario y acceso |
 | Tablas en la base de datos | 25 |
-| Paquetes de código | 11, con 91 archivos Java |
-| Pruebas automatizadas | 19 |
 
 ## Navegación
 
