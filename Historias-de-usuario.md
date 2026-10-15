@@ -2,9 +2,9 @@
 
 ## Formato
 
-Las historias se escriben en formato Connextra:
+Las historias se escriben en formato de historia de usuario:
 
-> Como **rol**, quiero **algo**, para **beneficio**.
+* **Como rol, quiero algo, para beneficio**.
 
 Cada una lleva cuatro secciones: descripción y alcance, criterios de aceptación, validación INVEST y definición de terminado.
 
