@@ -31,31 +31,55 @@ Toda conexión a la base de datos pasa por `ConexionBD`. Ningún otro punto del 
 ## Organización del código
 
 ```
-src/main/java/
-├── Main.java            punto de entrada y navegación por rol
-├── ConexionBD/          conexión única a la base de datos
-├── controller/          8 controladores, uno por pantalla
-├── service/             11 servicios con las reglas de negocio
-├── repository/          23 repositorios con las consultas SQL
-├── dao/                 3 clases de acceso a datos
-├── entity/              25 entidades del dominio
-├── dto/                 4 objetos de transferencia
-├── enums/               5 enumeraciones
-├── exceptions/          9 excepciones propias
-├── session/             sesión del usuario autenticado
-└── util/                utilidades
-
-src/main/resources/
-├── views/               6 vistas en FXML
-└── css/                 hojas de estilo
-
-db/
-├── ddl/                 definición de las 25 tablas
-├── functions/           funciones almacenadas y datos de prueba
-└── migrations/          cambios sobre bases ya creadas
-
-scripts/setup.sh         instalación de la base desde cero
-docs/                    documentación técnica y diagramas
+FIS_2630_1204_G2/
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml
+│   └── pull_request_template.md
+├── .mvn/
+│   └── wrapper/
+├── db/
+│   ├── ddl/
+│   ├── functions/
+│   └── migrations/
+├── docs/
+│   ├── Imagenes/
+│   ├── database/
+│   └── pruebas/
+├── scripts/
+│   └── setup.sh
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   ├── ConexionBD/
+│   │   │   ├── controller/
+│   │   │   ├── dao/
+│   │   │   ├── dto/
+│   │   │   ├── entity/
+│   │   │   ├── enums/
+│   │   │   ├── exceptions/
+│   │   │   ├── repository/
+│   │   │   ├── service/
+│   │   │   ├── session/
+│   │   │   ├── util/
+│   │   │   └── Main.java
+│   │   └── resources/
+│   │       ├── css/
+│   │       └── views/
+│   └── test/
+│       └── java/
+│           ├── dto/
+│           ├── repository/
+│           └── util/
+├── .gitattributes
+├── .gitignore
+├── BOILERPLATE_template.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── mvnw
+├── mvnw.cmd
+└── pom.xml
 ```
 
 ## Módulos
