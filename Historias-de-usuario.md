@@ -29,4 +29,3 @@ Se escriben antes de empezar y son verificables: cada uno debe poder comprobarse
 
 El backlog vive en los [issues del repositorio](../issues), agrupados por [milestone](../milestones). Cada milestone corresponde a un sprint, y su descripción resume lo que ese sprint entrega.
 
-Esta página no duplica la lista de historias: quedaría desactualizada al día siguiente.
