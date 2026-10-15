@@ -82,25 +82,3 @@ FIS_2630_1204_G2/
 └── pom.xml
 ```
 
-## Módulos
-
-| Módulo | Pantalla | Rol |
-|---|---|---|
-| Acceso al sistema | `login.fxml` | Todos |
-| Mapa de salón | `MapaSalon.fxml` | Mesero |
-| Menú y pedidos | `menu-mesero.fxml` | Mesero |
-| Tablero de comandas | `cocina-view.fxml` | Cocina |
-| Pago de cuentas | `cajero-pago-view.fxml` | Cajero |
-| Disponibilidad e inventario | `admin-disponibilidad.fxml` | Administrador |
-
-Al iniciar sesión, el sistema muestra únicamente los módulos del rol del usuario.
-
-## Principios de diseño
-
-**Modular.** Cada módulo se abre como una ventana independiente, de modo que agregar uno no obliga a tocar los demás.
-
-**La base de datos valida.** Las reglas que pueden expresarse como restricción —capacidad de una mesa, coherencia de un total, estados admitidos— viven en el esquema y no solo en Java. Así se cumplen aunque el dato llegue por otro camino.
-
-**Una sola puerta a los datos.** Las consultas SQL están en los repositorios y la conexión en un único punto, para que un cambio en la base no se tenga que rastrear por todo el código.
-
-Los diagramas de arquitectura están en [`docs/Diagramas.md`](../blob/develop/docs/Diagramas.md).
